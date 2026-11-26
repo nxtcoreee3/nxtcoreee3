@@ -94,6 +94,22 @@
   ],
   "rewrites": [
     {
+      "source": "/caplayground",
+      "destination": "https://caplayground.netlify.app"
+    },
+    {
+      "source": "/caplayground/:path*",
+      "destination": "https://caplayground.netlify.app/:path*"
+    },
+    {
+      "source": "/CAPlayground",
+      "destination": "https://caplayground.netlify.app"
+    },
+    {
+      "source": "/CAPlayground/:path*",
+      "destination": "https://caplayground.netlify.app/:path*"
+    },
+    {
       "source": "/Flux",
       "destination": "https://flux-xi-bice.vercel.app"
     },
