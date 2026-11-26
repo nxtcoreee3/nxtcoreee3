@@ -95,23 +95,23 @@
   "rewrites": [
     {
       "source": "/_next/:path*",
-      "destination": "https://caplayground.vercel.app/_next/:path*"
+      "destination": "https://nxtcoreee3-caplayground.vercel.app/_next/:path*"
     },
     {
       "source": "/caplayground",
-      "destination": "https://caplayground.vercel.app"
+      "destination": "https://nxtcoreee3-caplayground.vercel.app"
     },
     {
       "source": "/caplayground/:path*",
-      "destination": "https://caplayground.vercel.app/:path*"
+      "destination": "https://nxtcoreee3-caplayground.vercel.app/:path*"
     },
     {
       "source": "/CAPlayground",
-      "destination": "https://caplayground.vercel.app"
+      "destination": "https://nxtcoreee3-caplayground.vercel.app"
     },
     {
       "source": "/CAPlayground/:path*",
-      "destination": "https://caplayground.vercel.app/:path*"
+      "destination": "https://nxtcoreee3-caplayground.vercel.app/:path*"
     },
     {
       "source": "/Flux",
