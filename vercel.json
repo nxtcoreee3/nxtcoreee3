@@ -82,6 +82,11 @@
       "permanent": false
     },
     {
+      "source": "/SuperOS",
+      "destination": "/superos",
+      "permanent": false
+    },
+    {
       "source": "/nitera",
       "destination": "/nitera/index.html",
       "permanent": false
