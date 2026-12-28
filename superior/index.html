@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SuperOS</title>
+<meta name="description" content="SuperOS is a fan-made operating system concept. See SuperOS 5, SuperPhone 1 and SuperPhone 1a.">
+<link rel="canonical" href="https://www.nxtcoreee3.online/superior">
+<meta property="og:url" content="https://www.nxtcoreee3.online/superior">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="SuperOS">
+<meta property="og:description" content="See SuperOS 5, SuperPhone 1 and SuperPhone 1a.">
+<meta property="og:image" content="https://www.nxtcoreee3.online/superphones/img/share.jpg">
+<link rel="stylesheet" href="/superior/site.css">
+<link rel="preload" as="image" href="/superphones/img/cut-os.webp">
+<style>
+html{scroll-padding-top:44px}
+.tile{position:relative;overflow:hidden;background:var(--mist);text-align:center;display:flex;flex-direction:column;align-items:center}
+.tile>*{position:relative}
+.tile.black{background:#000;color:#f5f5f7}
+.tile .btns{margin-top:18px}
+
+/* full-width tiles */
+.big{height:clamp(620px,calc(100vh - 60px),780px);padding-top:54px;margin-bottom:12px}
+.big h1,.big h2{font-size:56px}
+.big p{font-size:28px;line-height:1.14;letter-spacing:.007em;margin-top:6px}
+.big>img{flex:none}
+.big .os{width:min(1000px,118vw);max-width:none;margin-top:38px}
+.big .trio{position:absolute;left:0;top:125px;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.big .fan{width:min(760px,112vw);max-width:none;margin-top:34px}
+
+/* two across */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.grid .tile{height:580px;padding:50px 24px 0}
+.grid h2{font-size:40px;line-height:1.1}
+.grid p{font-size:21px;line-height:1.19;letter-spacing:.011em;margin-top:5px;max-width:22em}
+.sky{background:linear-gradient(#dcefff,#8ec8ff)}
+.sky>img{width:310px;margin-top:34px}
+.closer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 0;top:205px}
+.closer::after{content:"";position:absolute;inset:0;background:linear-gradient(#000 205px,transparent 340px)}
+.closer>:not(img){z-index:1}
+.pair>img{width:385px;margin-top:30px}
+.apps{display:grid;grid-template-columns:repeat(4,76px);gap:26px 30px;margin-top:66px}
+.apps img{width:76px;height:76px}
+
+/* films */
+#films{padding:78px 0 84px;text-align:center}
+#films h2{font-size:56px;margin-bottom:36px}
+.reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(16px,calc((100vw - 980px)/2))}
+.reel::-webkit-scrollbar{display:none}
+.reel>*{position:relative;flex:0 0 min(980px,calc(100vw - 56px));scroll-snap-align:center;overflow:hidden;background:#000;color:#fff;text-align:left}
+.reel>:hover{text-decoration:none}
+.reel img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.reel .cap{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:18px;padding:90px 30px 28px;background:linear-gradient(transparent,rgba(0,0,0,.72));font-size:17px}
+.reel .cap b{font-weight:600}
+.reel .cap i{font-style:normal;background:#fff;color:#1d1d1f;border-radius:980px;padding:9px 18px;font-size:15px;line-height:20px;white-space:nowrap}
+.dots{display:flex;justify-content:center;gap:4px;margin-top:20px}
+.dots button{padding:8px 5px}
+.dots button::before{content:"";display:block;width:8px;height:8px;border-radius:8px;background:#86868b;transition:width .3s}
+.dots [aria-current=true]::before{width:36px;background:var(--ink)}
+
+@media (max-width:833px){
+  .big{height:auto;padding:46px 20px 0}
+  .big h1,.big h2,#films h2{font-size:40px}
+  .big p{font-size:21px;line-height:1.19}
+  .big .os{margin:32px 0 -40px}
+  .big.black{height:560px}
+  .big .fan{margin:30px 0 24px}
+  .grid{grid-template-columns:1fr;padding:0;gap:12px}
+  .grid .tile{height:530px}
+  .grid h2{font-size:32px}.grid p{font-size:19px}
+  .grid .low{height:460px}
+  .apps{grid-template-columns:repeat(4,62px);gap:22px}.apps img{width:62px;height:62px}
+  .reel .cap{position:static;flex-direction:row-reverse;justify-content:space-between;background:none;padding:16px 18px 20px;font-size:15px}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="menu stick"><div>
+  <a class="logo" href="#top">SuperOS</a>
+  <nav id="site-menu" aria-label="Site">
+    <a href="/superos">SuperOS 5</a>
+    <a href="/superphones">Phones</a>
+    <a href="/superphones#superphone-1">SuperPhone 1</a>
+    <a href="/superphones#superphone-1a">SuperPhone 1a</a>
+    <a href="/superphones#compare">Compare</a>
+    <a href="#films">Films</a>
+    <button type="button" data-shop>Shop</button>
+    <a href="https://www.figma.com/proto/j4H7hY1mkFWwWhCs7vXM4n/SuperOS-3-and-SuperOS-4-RC?node-id=0-1&amp;t=ttkD013idKWNObaP-1">SuperOS 3 and 4</a>
+  </nav>
+  <button type="button" class="toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"></button>
+</div></header>
+
+<main>
+
+<section class="tile big">
+  <h1>SuperOS 5</h1>
+  <p>Faster. Smoother. Prettier.</p>
+  <div class="btns"><a class="pill-btn" href="/superos">Explore SuperOS 5</a><a class="pill-btn line" href="/superos#try">Try it</a></div>
+  <img class="os" src="/superphones/img/cut-os.webp" width="2200" height="1300" alt="Three phones showing the SuperOS 5 lock screen, home screen and Astro">
+</section>
+
+<section class="tile big black on-dark" id="phones">
+  <img class="trio" src="/superphones/img/trio.webp" width="2560" height="1440" alt="SuperPhone 1 in Black, Jet Blue and White">
+  <h2>SuperPhone 1</h2>
+  <p>Four cameras. All titanium.</p>
+  <div class="btns"><a class="pill-btn" href="/superphones#superphone-1">Learn more</a><a class="pill-btn line" href="/superphones#look">View in 3D</a></div>
+</section>
+
+<section class="tile big">
+  <h2>SuperPhone 1a</h2>
+  <p>Super for less.</p>
+  <div class="btns"><a class="pill-btn" href="/superphones#superphone-1a">Learn more</a><a class="pill-btn line" href="/superphones?phone=1a#look">View in 3D</a></div>
+  <img class="fan" src="/superphones/img/cut-a.webp" width="1900" height="1300" loading="lazy" alt="SuperPhone 1a in Navy Blue, Ocean Blue and White">
+</section>
+
+<div class="grid">
+  <section class="tile sky">
+    <h2>Astro</h2>
+    <p>Ask a question. Get the answer.</p>
+    <div class="btns"><a class="pill-btn" href="/superos#astro">Meet Astro</a></div>
+    <img src="/superphones/img/cut-astro.webp" width="900" height="1300" loading="lazy" alt="Astro answering a question about the weather">
+  </section>
+  <section class="tile black closer on-dark">
+    <img src="/superphones/img/cameras.webp" width="2560" height="1440" loading="lazy" alt="">
+    <h2>Take a closer look</h2>
+    <p>Spin both phones around in 3D.</p>
+    <div class="btns"><a class="pill-btn" href="/superphones#look">View in 3D</a></div>
+  </section>
+  <section class="tile pair">
+    <h2>Compare the two</h2>
+    <p>See both phones side by side.</p>
+    <div class="btns"><a class="pill-btn" href="/superphones#compare">Compare</a></div>
+    <img src="/superphones/img/cut-pair.webp" width="1300" height="1200" loading="lazy" alt="SuperPhone 1 beside SuperPhone 1a">
+  </section>
+  <section class="tile low">
+    <h2>Where it started</h2>
+    <p>Use SuperOS 3 and SuperOS 4 RC yourself, right in Figma.</p>
+    <div class="btns"><a class="pill-btn" href="https://www.figma.com/proto/j4H7hY1mkFWwWhCs7vXM4n/SuperOS-3-and-SuperOS-4-RC?node-id=0-1&amp;t=ttkD013idKWNObaP-1">Try SuperOS 3 and 4</a></div>
+    <div class="apps"><img src="/superphones/img/icon-phone.webp" alt=""><img src="/superphones/img/icon-messages.webp" alt=""><img src="/superphones/img/icon-wallet.webp" alt=""><img src="/superphones/img/icon-camera.webp" alt=""><img src="/superphones/img/icon-settings.webp" alt=""><img src="/superphones/img/icon-weather.webp" alt=""><img src="/superphones/img/icon-tips.webp" alt=""><img src="/superphones/img/icon-astro.webp" alt=""></div>
+  </section>
+</div>
+
+<section id="films">
+  <h2>Watch the films.</h2>
+  <div class="reel" id="reel" tabindex="0" role="region" aria-label="Films">
+    <button type="button" data-film="/superphones/film/superphone-1.mp4" data-name="SuperPhone 1 film"><img src="/superphones/img/film-pro.jpg" loading="lazy" alt=""><span class="cap"><i>Watch film</i><span><b>SuperPhone 1</b><br>54 seconds, with sound</span></span></button>
+    <button type="button" data-film="/superphones/film/superphone-1a.mp4" data-name="SuperPhone 1a film"><img src="/superphones/img/film-a.jpg" loading="lazy" alt=""><span class="cap"><i>Watch film</i><span><b>SuperPhone 1a</b><br>50 seconds, with sound</span></span></button>
+    <a href="/superos#film"><img src="/superphones/img/superos5.webp" loading="lazy" alt=""><span class="cap"><i>Watch film</i><span><b>SuperOS 5</b><br>On the SuperOS 5 page</span></span></a>
+  </div>
+  <div class="dots" id="dots"><button type="button" aria-label="SuperPhone 1 film" aria-current="true"></button><button type="button" aria-label="SuperPhone 1a film"></button><button type="button" aria-label="SuperOS 5 film"></button></div>
+</section>
+
+</main>
+
+<footer class="foot"><div>
+  <div class="notes">
+    <p>SuperOS is a fan-made OS concept, designed in Figma. SuperPhone 1 and SuperPhone 1a are design concepts too. They aren't real products and aren't for sale, and the specs are part of the concept.</p>
+    <p>SuperOS is not affiliated with Apple.</p>
+  </div>
+  <div class="cols">
+    <div><h2>Phones</h2><ul><li><a href="/superphones">See both phones</a></li><li><a href="/superphones#look">Closer look in 3D</a></li><li><a href="/superphones#superphone-1">SuperPhone 1</a></li><li><a href="/superphones#superphone-1a">SuperPhone 1a</a></li><li><a href="/superphones#compare">Compare</a></li></ul></div>
+    <div><h2>SuperOS 5</h2><ul><li><a href="/superos">Overview</a></li><li><a href="/superos#try">Try it</a></li><li><a href="/superos#astro">Astro</a></li><li><a href="/superos#versions">Versions</a></li><li><a href="https://www.figma.com/proto/j4H7hY1mkFWwWhCs7vXM4n/SuperOS-3-and-SuperOS-4-RC?node-id=0-1&amp;t=ttkD013idKWNObaP-1">Try SuperOS 3 and 4</a></li></ul></div>
+    <div><h2>More</h2><ul><li><a href="#films">Films</a></li><li><button type="button" data-shop>Shop</button></li></ul></div>
+  </div>
+  <div class="end"><span>SuperOS</span><span class="by"><img src="/superior/nxtcoreee3.webp" alt="">Created by nxtcoreee3</span></div>
+</div></footer>
+
+<script src="/superior/site.js"></script>
+<script>
+const reel = document.getElementById('reel'), dots = [...document.getElementById('dots').children], cards = [...reel.children];
+const centre = c => c.offsetLeft - reel.offsetLeft + c.offsetWidth / 2 - reel.clientWidth / 2;
+dots.forEach((d, i) => d.addEventListener('click', () => reel.scrollTo({ left: centre(cards[i]), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' })));
+reel.addEventListener('scroll', () => {
+  const now = cards.reduce((b, c, i) => Math.abs(centre(c) - reel.scrollLeft) < Math.abs(centre(cards[b]) - reel.scrollLeft) ? i : b, 0);
+  dots.forEach((d, i) => d.setAttribute('aria-current', i === now));
+}, { passive: true });
+</script>
+</body>
+</html>

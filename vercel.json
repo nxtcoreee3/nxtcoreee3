@@ -87,6 +87,21 @@
       "permanent": false
     },
     {
+      "source": "/Superior",
+      "destination": "/superior",
+      "permanent": false
+    },
+    {
+      "source": "/SuperPhones",
+      "destination": "/superphones",
+      "permanent": false
+    },
+    {
+      "source": "/Superphones",
+      "destination": "/superphones",
+      "permanent": false
+    },
+    {
       "source": "/nitera",
       "destination": "/nitera/index.html",
       "permanent": false

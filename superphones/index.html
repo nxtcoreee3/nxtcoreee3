@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SuperPhone 1 and SuperPhone 1a | SuperOS</title>
+<meta name="description" content="Turn SuperPhone 1 and SuperPhone 1a around in 3D, see every color, and compare them side by side. A design concept made for SuperOS 5.">
+<link rel="canonical" href="https://www.nxtcoreee3.online/superphones">
+<meta property="og:url" content="https://www.nxtcoreee3.online/superphones">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="SuperPhone 1 and SuperPhone 1a">
+<meta property="og:description" content="Turn both phones around in 3D and see every color.">
+<meta property="og:image" content="https://www.nxtcoreee3.online/superphones/img/share.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="/superior/site.css">
+<link rel="preload" as="image" href="/superphones/img/hero.webp">
+<style>
+:root{
+  --white:#f5f5f7;
+  --soft:#86868b;
+  --line:#333336;
+  --edge:max(22px,calc((100vw - 1240px)/2));
+}
+html{scroll-padding-top:52px}
+body{background:#000;color:var(--white)}
+h2{font-size:clamp(36px,4.6vw,56px)}
+h3{font-size:clamp(24px,2.3vw,28px);line-height:1.15}
+
+/* page bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(22,22,23,.8);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}
+.bar>div{display:flex;align-items:center;gap:26px;max-width:1024px;margin:auto;padding:0 22px;height:52px}
+.bar strong{font-size:21px;font-weight:600;letter-spacing:.011em;margin-right:auto}
+.bar strong a{color:inherit}
+.bar nav{display:flex;gap:24px;font-size:12px;letter-spacing:-.01em;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.bar nav a{color:rgba(255,255,255,.8);padding:8px 0}
+.bar nav a:hover{color:#fff;text-decoration:none}
+
+/* opening */
+.open{text-align:center;padding-top:clamp(44px,7vh,84px);overflow:hidden}
+.open h1{font-size:clamp(62px,13.4vw,204px);letter-spacing:-.045em;line-height:.95;font-weight:700;background:linear-gradient(180deg,#fff 20%,#8fd6ff 62%,#2a7fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.open p{font-size:clamp(20px,2vw,26px);font-weight:500;letter-spacing:-.01em;margin-top:10px}
+.open .note{font-size:15px;font-weight:400;color:var(--soft);letter-spacing:0;margin-top:8px}
+.open .btns{margin-top:22px}
+.open img{width:100%;height:clamp(330px,50vw,800px);object-fit:cover;object-position:50% 46%}
+
+section{padding-block:clamp(84px,11vw,160px)}
+.wrap{padding-inline:var(--edge)}
+.lead{font-size:clamp(19px,1.7vw,23px);color:var(--soft);max-width:34em;margin-top:18px;line-height:1.42}
+
+/* 3D stage */
+#look{padding:34px 0 0}
+#look h2{margin-bottom:6px}
+.stage{position:relative;height:clamp(540px,calc(100vh - 190px),860px)}
+.view{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline-offset:-6px}
+.stage canvas.held{cursor:grabbing}
+.stage .plain{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage.live .plain{display:none}
+.pills{position:absolute;left:var(--edge);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:310px;pointer-events:none}
+.pills li{list-style:none;pointer-events:auto;background:rgba(28,34,45,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:26px;max-width:100%}
+.pills button.pill{display:flex;align-items:center;gap:12px;padding:13px 22px 13px 14px;font-size:17px;font-weight:500;border-radius:26px;text-align:left}
+.pill i{width:24px;height:24px;border-radius:50%;border:1.5px solid #8793a6;position:relative;flex:none}
+.pill i::before,.pill i::after{content:"";position:absolute;left:6px;right:6px;top:9.75px;height:1.5px;background:#dbe3ee;transition:transform .3s}
+.pill i::after{transform:rotate(90deg)}
+.pill[aria-expanded=true] i::after{transform:none}
+.pills .more{padding:0 22px 20px;font-size:15px;line-height:1.45;color:#c9d2df}
+.pills .more[hidden]{display:none}
+.swatches{display:flex;gap:14px;margin:14px 0 2px}
+.swatches button{width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 -5px 9px rgba(0,0,0,.25)}
+.swatches [aria-pressed=true]{outline:2px solid #2997ff;outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{padding:6px 13px;border-radius:16px;background:#2b3443;font-size:14px;color:#fff}
+.chips [aria-pressed=true]{background:#fff;color:#000}
+.which{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;background:rgba(28,34,45,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:28px;padding:5px;white-space:nowrap}
+.which button{padding:10px 22px;border-radius:23px;font-size:15px;font-weight:500}
+.which [aria-pressed=true]{background:#fff;color:#000}
+.hint{position:absolute;right:var(--edge);bottom:38px;font-size:14px;color:var(--soft)}
+
+/* SuperPhone 1 close-ups */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px}
+.arrows{display:flex;gap:12px;flex:none}
+.arrows button{width:44px;height:44px;border-radius:50%;background:#1d2430}
+.arrows button:disabled{opacity:.35;cursor:default}
+.arrows svg{display:block;margin:auto}
+.reel{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);padding-inline:var(--edge);scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.shot{position:relative;flex:0 0 min(1160px,86vw);height:min(660px,52vw);min-height:430px;scroll-snap-align:start;border-radius:28px;overflow:hidden;background:#05070a}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%)}
+.shot div{position:absolute;left:0;right:0;bottom:0;padding:120px clamp(24px,3.4vw,48px) clamp(24px,3vw,42px);background:linear-gradient(transparent,rgba(0,0,0,.82) 62%)}
+.shot p{color:#cfd7e3;max-width:34em;margin-top:8px}
+
+/* SuperPhone 1a */
+#superphone-1a{position:relative;padding-block:0}
+.wash{position:relative;height:min(980px,100vh);min-height:680px;overflow:hidden}
+.wash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.wash img.on{opacity:1}
+.wash .words{position:absolute;left:var(--edge);top:50%;transform:translateY(-50%);max-width:min(400px,30vw)}
+.wash .words h2{font-size:clamp(40px,4.7vw,66px)}
+.wash .words p{color:#fff;font-size:clamp(18px,1.5vw,21px);margin-top:16px;line-height:1.42}
+.wash .pick{position:absolute;right:var(--edge);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+.pick button{display:flex;align-items:center;gap:14px;padding:9px 18px 9px 9px;border-radius:30px;font-size:18px;font-weight:500}
+.pick button::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -5px 9px rgba(0,0,0,.25)}
+.pick [aria-pressed=true]{background:rgba(255,255,255,.17)}
+.duo{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;padding-top:20px;padding-bottom:clamp(84px,11vw,160px)}
+.duo figure{position:relative;height:clamp(400px,42vw,560px);border-radius:28px;overflow:hidden;background:#05070a}
+.duo img{width:100%;height:100%;object-fit:cover}
+.duo figcaption{position:absolute;inset:auto 0 0;padding:110px 32px 30px;background:linear-gradient(transparent,rgba(0,0,0,.8) 60%)}
+.duo p{color:#cfd7e3;margin-top:6px}
+
+/* the lower half is light, like the home page */
+.light{background:#fff;color:var(--ink);--soft:var(--grey);--line:var(--rule)}
+
+/* SuperOS 5 */
+#superos{text-align:center;background:var(--mist);padding-bottom:0;overflow:hidden}
+#superos .btns{margin-top:26px}
+#superos .lead{margin-inline:auto}
+#superos img{width:min(1100px,124vw);max-width:none;margin:46px 0 -70px 50%;transform:translateX(-50%)}
+
+/* films */
+.films{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.film{width:100%}
+.film span{position:relative;display:block;border-radius:22px;overflow:hidden}
+.film span::after{content:"";position:absolute;left:24px;bottom:24px;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") 50%/30px no-repeat;transition:transform .25s}
+.film:hover span::after{transform:scale(1.09)}
+.film b{display:block;font-weight:600;font-size:21px;margin-top:18px;letter-spacing:-.01em}
+.film small{font-size:15px;color:var(--soft)}
+
+/* comparison */
+#compare h2{margin-bottom:20px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead th{width:38%;vertical-align:bottom;font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.015em;text-align:left;padding:0 0 22px}
+thead td{width:24%}
+thead i{display:block;max-width:250px;height:clamp(150px,22vw,290px);margin-bottom:14px;background:url(/superphones/img/cut-pair.webp) 0 0/200% auto no-repeat}
+thead th:last-child i{background-position:100% 0}
+tbody th,tbody td{border-top:1px solid var(--line);padding:19px 18px 19px 0;text-align:left;vertical-align:top}
+tbody th{font-weight:500;color:var(--soft)}
+.none{color:#7d899b}
+
+@media (max-width:900px){
+  .stage{height:auto;min-height:0;display:flex;flex-direction:column}
+  .stage .view{position:relative;height:min(520px,66vh)}
+  .which{position:relative;left:auto;bottom:auto;transform:none;align-self:center;margin:6px 0 20px}
+  .hint{display:none}
+  .pills{position:relative;left:auto;top:auto;transform:none;padding-inline:22px;gap:10px;align-self:center;max-width:620px;width:100%}
+  .pills li{width:100%}.pills button.pill{width:100%}
+  .wash{height:auto;min-height:0;padding-bottom:26px}
+  .wash .shots{position:relative;height:560px;margin-top:-20px}
+  .wash .words,.wash .pick{position:relative;inset:auto;left:auto;right:auto;top:auto;transform:none;max-width:none}
+  .wash .words{padding:34px var(--edge) 0;z-index:1}
+  .wash .pick{flex-direction:row;justify-content:center;gap:2px;margin-top:20px}
+  .pick button{font-size:15px;gap:9px;padding:6px 13px 6px 6px}.pick button::before{width:28px;height:28px}
+}
+@media (max-width:734px){
+  .bar nav{display:none}.bar strong{font-size:19px}
+  .open p{padding-inline:20px;font-size:18px}.open img{height:58vw;margin-top:26px}
+  #look{padding-top:60px}
+  .head{align-items:flex-start;flex-direction:column}
+  .shot{height:520px}
+  .duo,.films{grid-template-columns:1fr}
+  .duo figure{height:380px}
+  thead td{display:none}
+  table,thead,tbody,tr{display:block}
+  thead tr,tbody tr{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+  thead th,thead td{width:auto}
+  tbody th{grid-column:1/-1;padding:18px 0 0;font-size:14px}
+  tbody td{border-top:0;padding:4px 0 18px}
+}
+</style>
+</head>
+<body>
+
+<header class="menu dark"><div>
+  <a class="logo" href="/superior">SuperOS</a>
+  <nav id="site-menu" aria-label="Site">
+    <a href="/superos">SuperOS 5</a>
+    <a href="/superphones" aria-current="page">Phones</a>
+    <a href="/superphones#superphone-1">SuperPhone 1</a>
+    <a href="/superphones#superphone-1a">SuperPhone 1a</a>
+    <a href="/superphones#compare">Compare</a>
+    <a href="#films">Films</a>
+    <button type="button" data-shop>Shop</button>
+    <a href="https://www.figma.com/proto/j4H7hY1mkFWwWhCs7vXM4n/SuperOS-3-and-SuperOS-4-RC?node-id=0-1&amp;t=ttkD013idKWNObaP-1">SuperOS 3 and 4</a>
+  </nav>
+  <button type="button" class="toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"></button>
+</div></header>
+
+<div class="bar"><div>
+  <strong><a href="#top">SuperPhone</a></strong>
+  <nav aria-label="On this page">
+    <a href="#look">Closer look</a>
+    <a href="#superphone-1">SuperPhone 1</a>
+    <a href="#superphone-1a">SuperPhone 1a</a>
+    <a href="#films">Films</a>
+    <a href="#compare">Compare</a>
+  </nav>
+  <a class="pill-btn small" href="/superos">SuperOS 5</a>
+</div></div>
+
+<main id="top">
+
+<div class="open">
+  <h1>SuperPhone</h1>
+  <p>Two phones. Six finishes. One SuperOS 5.</p>
+  <p class="note">A design concept to look at, not to buy.</p>
+  <div class="btns on-dark"><a class="pill-btn" href="#look">Take a closer look</a><a class="pill-btn line" href="#films">Watch the films</a></div>
+  <img src="/superphones/img/hero.webp" width="2560" height="1440" alt="SuperPhone 1 in Black, White and Jet Blue beside SuperPhone 1a in Ocean Blue, White and Navy Blue">
+</div>
+
+<section id="look">
+  <h2 class="wrap">Take a closer look.</h2>
+  <div class="stage" id="stage">
+    <div class="view">
+      <img class="plain" src="/superphones/img/tile-pro.webp" alt="SuperPhone 1 in Jet Blue">
+      <canvas id="phone3d" tabindex="0" role="img" aria-label="3D model of the phone. Drag, or use the left and right arrow keys, to turn it."></canvas>
+    </div>
+    <div class="which" role="group" aria-label="Phone">
+      <button type="button" data-model="pro" aria-pressed="true">SuperPhone 1</button>
+      <button type="button" data-model="a" aria-pressed="false">SuperPhone 1a</button>
+    </div>
+    <ul class="pills" id="pills"></ul>
+    <p class="hint">Drag to turn</p>
+  </div>
+</section>
+
+<section id="superphone-1">
+  <div class="wrap head">
+    <div>
+      <h2>SuperPhone 1</h2>
+      <p class="lead">The big one. Titanium, four rear cameras and a screen bright enough for noon.</p>
+    </div>
+    <div class="arrows">
+      <button type="button" id="prev" aria-label="Previous close-up"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg></button>
+      <button type="button" id="next" aria-label="Next close-up"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="reel" id="reel" tabindex="0" role="region" aria-label="SuperPhone 1 close-ups">
+    <article class="shot"><img src="/superphones/img/cameras.webp" loading="lazy" alt="Close-up of the round camera area in Jet Blue"><div><h3>120× away, still in frame</h3><p>A 64MP periscope reaches 120×. Beside it sit a 50MP main camera with a 1-inch sensor, a 50MP ultrawide and a 50MP telephoto.</p></div></article>
+    <article class="shot" style="--at:72% 50%"><img src="/superphones/img/titanium.webp" loading="lazy" alt="Light running down the titanium side rail and its buttons"><div><h3>Titanium frame</h3><p>One band of titanium around a matte glass back.</p></div></article>
+    <article class="shot"><img src="/superphones/img/glass.webp" loading="lazy" alt="The screen seen from its edge, showing the SuperOS 5 wallpaper"><div><h3>3,000 nits at its brightest</h3><p>A 6.78-inch LTPO AMOLED under Ceramic Shield glass. It slows to 1Hz to save power and speeds up to 144Hz when you scroll.</p></div></article>
+    <article class="shot"><img src="/superphones/img/water.webp" loading="lazy" alt="Rain landing on SuperPhone 1 in Jet Blue"><div><h3>Rated IP68 and IP69</h3><p>Sealed against dust and water, from rain to high-pressure jets.</p></div></article>
+    <article class="shot"><img src="/superphones/img/chip.webp" loading="lazy" alt="A Snapdragon 8 Gen 4 Elite chip with lit circuit traces"><div><h3>Snapdragon 8 Gen 4 Elite</h3><p>With up to 24GB of memory and 1TB of storage.</p></div></article>
+  </div>
+</section>
+
+<section id="superphone-1a">
+  <div class="wash">
+    <div class="shots">
+      <img src="/superphones/img/a-ocean.webp" class="on" data-tint="ocean" loading="lazy" alt="SuperPhone 1a in Ocean Blue">
+      <img src="/superphones/img/a-navy.webp" data-tint="navy" loading="lazy" alt="">
+      <img src="/superphones/img/a-white.webp" data-tint="white" loading="lazy" alt="">
+    </div>
+    <div class="words">
+      <h2>SuperPhone 1a</h2>
+      <p>Super for less. A 120Hz AMOLED screen, three rear cameras and a 5,000mAh battery, all in a soft matte finish.</p>
+    </div>
+    <div class="pick" role="group" aria-label="SuperPhone 1a color">
+      <button type="button" data-tint="navy" aria-pressed="false" style="--c:#2b3a86">Navy Blue</button>
+      <button type="button" data-tint="ocean" aria-pressed="true" style="--c:#3398b4">Ocean Blue</button>
+      <button type="button" data-tint="white" aria-pressed="false" style="--c:#d6d8d8">White</button>
+    </div>
+  </div>
+  <div class="wrap duo">
+    <figure><img src="/superphones/img/a-cameras.webp" loading="lazy" alt="The three rear cameras and flash in Ocean Blue"><figcaption><h3>Three cameras</h3><p>50MP main, 12MP ultrawide and 10MP telephoto.</p></figcaption></figure>
+    <figure><img src="/superphones/img/aluminum.webp" loading="lazy" style="object-position:70% 50%" alt="The Navy Blue aluminum side rail and its buttons"><figcaption><h3>Aluminum frame</h3><p>Color-matched to the back.</p></figcaption></figure>
+  </div>
+</section>
+
+<section id="superos" class="light">
+  <div class="wrap"><h2>Both run SuperOS 5.</h2><p class="lead">A lock screen you can read from across the room, widgets that open right where they sit, and Astro, the assistant you just ask.</p><div class="btns"><a class="pill-btn" href="/superos">Explore SuperOS 5</a></div></div>
+  <img src="/superphones/img/cut-os.webp" loading="lazy" width="2200" height="1300" alt="Three phones showing the SuperOS 5 lock screen, home screen and Astro">
+</section>
+
+<section id="films" class="wrap light">
+  <h2>Watch the films.</h2>
+  <div class="films">
+    <button type="button" class="film" data-film="/superphones/film/superphone-1.mp4" data-name="SuperPhone 1 film"><span><img src="/superphones/img/film-pro.jpg" loading="lazy" width="1920" height="1080" alt=""></span><b>Watch the SuperPhone 1 film</b><small>54 seconds, with sound</small></button>
+    <button type="button" class="film" data-film="/superphones/film/superphone-1a.mp4" data-name="SuperPhone 1a film"><span><img src="/superphones/img/film-a.jpg" loading="lazy" width="1920" height="1080" alt=""></span><b>Watch the SuperPhone 1a film</b><small>50 seconds, with sound</small></button>
+  </div>
+</section>
+
+<section id="compare" class="wrap light" style="padding-top:0">
+  <h2>Side by side.</h2>
+  <table>
+    <thead><tr><td></td><th scope="col"><i></i>SuperPhone 1</th><th scope="col"><i></i>SuperPhone 1a</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Finishes</th><td>Black, White, Jet Blue</td><td>Navy Blue, Ocean Blue, White</td></tr>
+      <tr><th scope="row">Screen</th><td>6.78″ LTPO AMOLED<br>3200 × 1440</td><td>6.5″ AMOLED<br>1080 × 2400</td></tr>
+      <tr><th scope="row">Refresh rate</th><td>1 to 144Hz</td><td>120Hz</td></tr>
+      <tr><th scope="row">Peak brightness</th><td>3,000 nits</td><td>1,300 nits</td></tr>
+      <tr><th scope="row">Chip</th><td>Snapdragon 8 Gen 4 Elite</td><td>Snapdragon 7 Gen 3</td></tr>
+      <tr><th scope="row">Memory</th><td>12, 16 or 24GB</td><td>8GB</td></tr>
+      <tr><th scope="row">Storage</th><td>256GB, 512GB or 1TB</td><td>128 or 256GB</td></tr>
+      <tr><th scope="row">Main camera</th><td>50MP, 1-inch sensor, f/1.6</td><td>50MP, f/1.8</td></tr>
+      <tr><th scope="row">Ultrawide</th><td>50MP, 120°, macro from 2cm</td><td>12MP, 120°</td></tr>
+      <tr><th scope="row">Telephoto</th><td>50MP, 3× optical</td><td>10MP, 2× or 3× optical</td></tr>
+      <tr><th scope="row">Periscope</th><td>64MP, up to 120× digital</td><td class="none">None</td></tr>
+      <tr><th scope="row">LiDAR</th><td>Yes</td><td class="none">None</td></tr>
+      <tr><th scope="row">Front camera</th><td>32MP, 4K60 video</td><td>16MP, 1080p video</td></tr>
+      <tr><th scope="row">Battery</th><td>5,500 to 6,000mAh</td><td>5,000mAh</td></tr>
+      <tr><th scope="row">Charging</th><td>120W wired, 50W wireless</td><td>68W wired</td></tr>
+      <tr><th scope="row">Frame and back</th><td>Titanium, matte glass</td><td>Aluminum, matte polycarbonate</td></tr>
+      <tr><th scope="row">Water and dust</th><td>IP68 and IP69</td><td>IP54, splash resistant</td></tr>
+      <tr><th scope="row">Unlock</th><td>Fingerprint under the screen, face unlock</td><td>Fingerprint under the screen</td></tr>
+      <tr><th scope="row">System updates</th><td>7 years</td><td>3 years, with 4 years of security updates</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<footer class="foot"><div>
+  <div class="notes">
+    <p>SuperOS is a fan-made OS concept, designed in Figma. SuperPhone 1 and SuperPhone 1a are design concepts too. They aren't real products and aren't for sale, and the specs are part of the concept.</p>
+    <p>SuperOS is not affiliated with Apple.</p>
+  </div>
+  <div class="cols">
+    <div><h2>Phones</h2><ul><li><a href="/superphones">See both phones</a></li><li><a href="/superphones#look">Closer look in 3D</a></li><li><a href="/superphones#superphone-1">SuperPhone 1</a></li><li><a href="/superphones#superphone-1a">SuperPhone 1a</a></li><li><a href="/superphones#compare">Compare</a></li></ul></div>
+    <div><h2>SuperOS 5</h2><ul><li><a href="/superos">Overview</a></li><li><a href="/superos#try">Try it</a></li><li><a href="/superos#astro">Astro</a></li><li><a href="/superos#versions">Versions</a></li><li><a href="https://www.figma.com/proto/j4H7hY1mkFWwWhCs7vXM4n/SuperOS-3-and-SuperOS-4-RC?node-id=0-1&amp;t=ttkD013idKWNObaP-1">Try SuperOS 3 and 4</a></li></ul></div>
+    <div><h2>More</h2><ul><li><a href="#films">Films</a></li><li><button type="button" data-shop>Shop</button></li></ul></div>
+  </div>
+  <div class="end"><span>SuperOS</span><span class="by"><img src="/superior/nxtcoreee3.webp" alt="">Created by nxtcoreee3</span></div>
+</div></footer>
+
+<script src="/superior/site.js"></script>
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* closer look */
+const LOOK = {
+  pro: {
+    first: 'blue', name: 'SuperPhone 1',
+    colors: { black: ['Black', '#2c2c2e'], white: ['White', '#cfcfcf'], blue: ['Jet Blue', '#2f8edb'] },
+    pills: [['colour', 'Colors', 'Matte glass in Black, White or Jet Blue.'],
+      ['frame', 'Titanium frame', 'One band of titanium holds the glass on both sides.'],
+      ['cameras', 'Four cameras', 'A 50MP main camera, 50MP ultrawide, 50MP telephoto and the 64MP periscope.'],
+      ['lidar', 'LiDAR', 'Measures depth for 3D scans and AR, and helps night portraits focus right away.'],
+      ['screen', 'SuperOS 5 screen', '6.78 inches, 1 to 144Hz. Pick what it shows.']],
+  },
+  a: {
+    first: 'ocean', name: 'SuperPhone 1a',
+    colors: { navy: ['Navy Blue', '#2b3a86'], ocean: ['Ocean Blue', '#3398b4'], white: ['White', '#d6d8d8'] },
+    pills: [['colour', 'Colors', 'Matte polycarbonate in Navy Blue, Ocean Blue or White.'],
+      ['frame', 'Aluminum frame', 'Light, and tinted to match the back.'],
+      ['cameras', 'Three cameras', '50MP main, 12MP ultrawide and 10MP telephoto.'],
+      ['screen', 'SuperOS 5 screen', '6.5 inches at 120Hz. Pick what it shows.']],
+  },
+};
+const SCREENS = { lock: 'Lock screen', home: 'Home', weather: 'Weather', astro: 'Astro' };
+const pills = $('#pills'); let viewer = null, model = 'pro', colour = 'blue', open = 'colour', screen = 'lock';
+function drawPills() {
+  const m = LOOK[model];
+  pills.innerHTML = m.pills.map(([id, name, text]) => `<li><button type="button" class="pill" data-view="${id}" aria-expanded="${id === open}" aria-controls="more-${id}"><i></i>${name}</button><div class="more" id="more-${id}" ${id === open ? '' : 'hidden'}>${text}${
+    id === 'colour' ? `<div class="swatches" role="group" aria-label="${m.name} color">${Object.entries(m.colors).map(([k, [n, c]]) => `<button type="button" data-colour="${k}" aria-label="${n}" title="${n}" aria-pressed="${k === colour}" style="--c:${c}"></button>`).join('')}</div>` : ''}${
+    id === 'screen' ? `<div class="chips" role="group" aria-label="Screen">${Object.entries(SCREENS).map(([k, n]) => `<button type="button" data-screen="${k}" aria-pressed="${k === screen}">${n}</button>`).join('')}</div>` : ''}</div></li>`).join('');
+}
+const press = (all, el) => all.forEach(b => b.setAttribute('aria-pressed', b === el));
+pills.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.view) { open = open === d.view ? '' : d.view; $$('.pill', pills).forEach(p => { const on = p.dataset.view === open; p.setAttribute('aria-expanded', on); p.nextElementSibling.hidden = !on; }); viewer?.setView(open || 'colour'); }
+  if (d.colour) { colour = d.colour; press($$('.swatches button', pills), b); viewer?.setPhone(model, colour); }
+  if (d.screen) { screen = d.screen; press($$('.chips button', pills), b); viewer?.setScreen(screen); }
+});
+$$('.which button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.model === model) return; model = b.dataset.model; colour = LOOK[model].first; if (!LOOK[model].pills.some(p => p[0] === open)) open = 'colour';
+  press($$('.which button'), b); drawPills(); viewer?.setPhone(model, colour);
+}));
+if (new URLSearchParams(location.search).get('phone') === '1a') { model = 'a'; colour = LOOK.a.first; press($$('.which button'), $('.which [data-model=a]')); }
+drawPills();
+new IntersectionObserver(async ([e], io) => {
+  if (!e.isIntersecting) return; io.disconnect();
+  try {
+    const { createViewer } = await import('/superphones/viewer.js');
+    viewer = await createViewer({ canvas: $('#phone3d'), base: '/superphones/', onReady: () => $('#stage').classList.add('live') });
+    window.superphone = viewer; if (model !== 'pro' || colour !== 'blue') viewer.setPhone(model, colour); if (open !== 'colour') viewer.setView(open || 'colour');
+  } catch (err) { console.warn('3D view unavailable, showing a picture instead.', err); $('#phone3d').remove(); $('.hint').remove(); }
+}, { rootMargin: '900px' }).observe($('#stage'));
+
+/* close-ups */
+const reel = $('#reel'), prev = $('#prev'), next = $('#next');
+const step = d => reel.scrollBy({ left: d * ($('.shot', reel).offsetWidth + 20), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+const ends = () => { prev.disabled = reel.scrollLeft < 8; next.disabled = reel.scrollLeft > reel.scrollWidth - reel.clientWidth - 8; };
+prev.onclick = () => step(-1); next.onclick = () => step(1); reel.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
+
+/* SuperPhone 1a colors */
+$$('.pick button').forEach(b => b.addEventListener('click', () => {
+  press($$('.pick button'), b);
+  $$('.wash img').forEach(i => { const on = i.dataset.tint === b.dataset.tint; i.classList.toggle('on', on); i.alt = on ? `SuperPhone 1a in ${b.textContent}` : ''; });
+}));
+</script>
+</body>
+</html>
